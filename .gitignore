@@ -36,3 +36,6 @@ Thumbs.db
 # ════════════════════════════════════════════════════════════════
 application-prod.properties
 *-secret.properties
+# Build outputs
+dependency-reduced-pom.xml
+*.code-workspace

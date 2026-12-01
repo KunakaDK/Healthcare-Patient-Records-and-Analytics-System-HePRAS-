@@ -1,0 +1,23 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "23"
+          cache: maven
+      - name: Build and install backend
+        run: mvn -B -ntp -DskipTests install
+        working-directory: healthcare-backend
+      - name: Build frontend
+        run: mvn -B -ntp -DskipTests package
+        working-directory: healthcare-frontend
