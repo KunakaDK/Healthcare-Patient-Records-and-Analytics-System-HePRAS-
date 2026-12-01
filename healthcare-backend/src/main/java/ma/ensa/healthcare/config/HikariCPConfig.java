@@ -12,7 +12,7 @@ import com.zaxxer.hikari.HikariDataSource;
 /**
  * Configuration du pool de connexions HikariCP.
  * Utilise le pattern Singleton pour fournir une source de données unique.
- * [cite: 142-143, 286]
+ *
  */
 public class HikariCPConfig {
 
@@ -37,13 +37,13 @@ public class HikariCPConfig {
         PropertyManager props = PropertyManager.getInstance();
         HikariConfig config = new HikariConfig();
 
-        // 1. Configuration de base JDBC [cite: 286]
+        // 1. Configuration de base JDBC
         config.setDriverClassName(props.getProperty("db.driver"));
         config.setJdbcUrl(props.getProperty("db.url"));
         config.setUsername(props.getProperty("db.username"));
         config.setPassword(props.getProperty("db.password"));
 
-        // 2. Configuration du Pool (Taille et Timeouts) [cite: 151, 286]
+        // 2. Configuration du Pool (Taille et Timeouts)
         config.setMinimumIdle(props.getIntProperty("db.hikari.minimumIdle", 5));
         config.setMaximumPoolSize(props.getIntProperty("db.hikari.maximumPoolSize", 20));
         config.setConnectionTimeout(props.getIntProperty("db.hikari.connectionTimeout", 30000));
@@ -53,7 +53,7 @@ public class HikariCPConfig {
         // 3. Nom du pool pour le monitoring
         config.setPoolName("Healthcare-HikariPool");
 
-        // 4. Optimisations spécifiques Oracle [cite: 152-156, 290]
+        // 4. Optimisations spécifiques Oracle
         // Active le cache des requêtes préparées pour la performance
         config.addDataSourceProperty("cachePrepStmts", "true");
         config.addDataSourceProperty("prepStmtCacheSize", "250");
@@ -76,7 +76,7 @@ public class HikariCPConfig {
 
     /**
      * Teste si une connexion peut être obtenue.
-     * [cite: 160, 286]
+     *
      */
     public static void testConnection() {
         try (Connection conn = getDataSource().getConnection()) {

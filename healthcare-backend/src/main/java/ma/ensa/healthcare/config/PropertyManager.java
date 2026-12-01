@@ -10,7 +10,7 @@ import java.io.FileOutputStream;
 /**
  * Gestionnaire centralisé des propriétés de configuration.
  * Implémente le pattern Singleton.
- * [cite: 120, 122, 124]
+ *
  */
 public class PropertyManager {
     
@@ -28,7 +28,7 @@ public class PropertyManager {
 
     /**
      * Point d'accès unique au Singleton.
-     * [cite: 131]
+     *
      */
     public static synchronized PropertyManager getInstance() {
         if (instance == null) {
@@ -40,7 +40,7 @@ public class PropertyManager {
     /**
      * Détermine l'environnement actuel (dev, test, prod).
      * Ordre : System Property > Env Variable > Default (dev)
-     * [cite: 137, 283]
+     *
      */
     private String determineEnvironment() {
         String env = System.getProperty("app.env");
@@ -48,7 +48,7 @@ public class PropertyManager {
             env = System.getenv("APP_ENV");
         }
         if (env == null) {
-            env = "dev"; // Par défaut [cite: 140]
+            env = "dev"; // Par défaut
         }
         logger.info("Environment détecté : {}", env);
         return env;
@@ -56,7 +56,7 @@ public class PropertyManager {
 
     /**
      * Charge le fichier properties correspondant à l'environnement.
-     * [cite: 125, 283]
+     *
      */
     private void loadProperties() {
         String fileName = "application-" + environment + ".properties";
@@ -74,18 +74,26 @@ public class PropertyManager {
         }
     }
 
-    // --- Méthodes d'accès aux propriétés [cite: 133-136, 283] ---
+    // --- Méthodes d'accès aux propriétés ---
 
+    /**
+     * Returns a property value. An environment variable named after the key
+     * (upper case, dots replaced by underscores, e.g. db.password -> DB_PASSWORD)
+     * takes precedence over the properties file, so credentials can be supplied
+     * without editing committed files.
+     */
     public String getProperty(String key) {
-        return properties.getProperty(key);
+        String envValue = System.getenv(key.toUpperCase().replace('.', '_'));
+        return envValue != null ? envValue : properties.getProperty(key);
     }
 
     public String getProperty(String key, String defaultValue) {
-        return properties.getProperty(key, defaultValue);
+        String value = getProperty(key);
+        return value != null ? value : defaultValue;
     }
 
     public int getIntProperty(String key, int defaultValue) {
-        String value = properties.getProperty(key);
+        String value = getProperty(key);
         try {
             return value != null ? Integer.parseInt(value) : defaultValue;
         } catch (NumberFormatException e) {
@@ -95,11 +103,11 @@ public class PropertyManager {
     }
 
     public boolean getBooleanProperty(String key, boolean defaultValue) {
-        String value = properties.getProperty(key);
+        String value = getProperty(key);
         return value != null ? Boolean.parseBoolean(value) : defaultValue;
     }
     
-    // --- Méthodes utilitaires d'environnement [cite: 136] ---
+    // --- Méthodes utilitaires d'environnement ---
     
     public boolean isDevelopment() {
         return "dev".equalsIgnoreCase(environment);
